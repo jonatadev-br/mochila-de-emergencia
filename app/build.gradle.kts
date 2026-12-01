@@ -20,6 +20,19 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
+    val storePass: String? = System.getenv("KEYSTORE_PASSWORD")
+    signingConfigs {
+        if (file("release.p12").exists() && storePass != null) {
+            create("release") {
+                storeFile = file("release.p12")
+                storeType = "PKCS12"
+                storePassword = storePass
+                keyAlias = System.getenv("KEY_ALIAS") ?: "mochila"
+                keyPassword = System.getenv("KEY_PASSWORD") ?: storePass
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -28,7 +41,9 @@ android {
             isDebuggable = true
         }
         release {
-            // Nenhuma chave de assinatura é incluída no projeto por padrão.
+            // Assinatura: keystore vindo do CI (secret) + senha do ambiente.
+            // Sem isso o build de release não assina (nunca publicar debug).
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
