@@ -140,7 +140,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.7")
 
     // WorkManager (verificação diária)
-    implementation("androidx.work:work-runtime-ktx:2.10.5")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
 
     // Desugaring para java.time em API 26+
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
