@@ -134,7 +134,7 @@ dependencies {
     // Room (banco local)
     implementation("androidx.room:room-runtime:2.8.3")
     implementation("androidx.room:room-ktx:2.8.3")
-    ksp("androidx.room:room-compiler:2.8.3")
+    ksp("androidx.room:room-compiler:2.8.5")
 
     // DataStore (preferências)
     implementation("androidx.datastore:datastore-preferences:1.1.7")
